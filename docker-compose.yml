@@ -1,0 +1,36 @@
+services:
+  mysql-service:
+    image: mysql:8.0
+    container_name: mysql-service
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Venky@52168
+      MYSQL_DATABASE: StudentManagementSystem
+    ports:
+      - "3307:3306"
+    volumes:
+      - student-volume:/var/lib/mysql
+    networks:
+      - student-network
+
+  studentmanagementsystemservice:
+    container_name: StudentManagementSystemService
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-service:3306/StudentManagementSystem
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Venky@52168
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    networks:
+      - student-network
+
+networks:
+  student-network:
+
+volumes:
+  student-volume:
